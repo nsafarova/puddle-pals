@@ -113,6 +113,8 @@
       '<button class="more" type="button">View details</button>' +
       '<div class="row"><span class="price">' + money(PRICE) + '</span></div>';
     body.querySelector(".more").addEventListener("click", function () { openPal(p); });
+    shot.style.cursor = "pointer";
+    shot.addEventListener("click", function (e) { if (e.target.closest("button")) return; openPal(p); });
     var btn = el("button", "btn sm", "Add to cart");
     btn.type = "button";
     btn.addEventListener("click", function () { add(p.id); clipped(btn); });
@@ -456,6 +458,116 @@
   $("closeCart").addEventListener("click", closeCart);
   $("scrim").addEventListener("click", closeCart);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("drawer").hidden) closeCart(); });
+  // ---------- Live Houston rain bar (Open-Meteo, no key). Falls back to a friendly line if the feed is unavailable.
+  (function () {
+    var bar = el("div", "rainbar"); bar.id = "rainbar"; bar.setAttribute("role", "status");
+    bar.innerHTML = '<span class="rb-dot" aria-hidden="true"></span><span class="rb-t">Checking the Houston sky...</span><a class="btn sm" href="shop.html">Shop the pals</a>';
+    var ann = $("announce");
+    if (ann && ann.parentNode) ann.parentNode.insertBefore(bar, ann.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
+    var t = bar.querySelector(".rb-t");
+    function say(pct) {
+      if (pct == null) { t.innerHTML = "<b>Houston rain check.</b> Sudden showers are never far. Your pal is ready."; return; }
+      bar.classList.add(pct >= 40 ? "wet" : "dry");
+      t.innerHTML = pct >= 40
+        ? "<b>Houston rain chance " + pct + "%.</b> Your pal is ready."
+        : "<b>Houston rain chance " + pct + "% today.</b> Clip a pal on anyway, the sky changes fast.";
+    }
+    try {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 5000);
+      fetch("https://api.open-meteo.com/v1/forecast?latitude=29.76&longitude=-95.37&daily=precipitation_probability_max&forecast_days=1&timezone=America%2FChicago", ctl ? { signal: ctl.signal } : {})
+        .then(function (r) { return r.json(); })
+        .then(function (j) { clearTimeout(timer); var v = j && j.daily && j.daily.precipitation_probability_max && j.daily.precipitation_probability_max[0]; say(typeof v === "number" ? Math.round(v) : null); })
+        .catch(function () { say(null); });
+    } catch (e) { say(null); }
+  })();
+
+  // ---------- Which Texas pal are you? quiz
+  (function () {
+    var host = $("quiz");
+    if (!host) return;
+    var Q = [
+      { q: "Pick a rainy day plan.", a: [["Walk it off like nothing happened", "longhorn"], ["Roll up somewhere cozy", "armadillo"], ["Wait for the sun to come back out", "bluebonnet"], ["Put on a playlist and sing", "mockingbird"], ["Find the biggest puddle", "crawfish"]] },
+      { q: "Your bag says you are...", a: [["Bold and a little dramatic", "longhorn"], ["Packed for everything", "armadillo"], ["Soft, sweet and organized", "bluebonnet"], ["Loud in a good way", "mockingbird"], ["Ready for a road trip", "crawfish"]] },
+      { q: "Best weekend?", a: [["Rodeo or tailgate", "longhorn"], ["Nap, then a movie", "armadillo"], ["Photos in a flower field", "bluebonnet"], ["Live music", "mockingbird"], ["A crawfish boil with friends", "crawfish"]] },
+      { q: "Friends say you are...", a: [["The leader", "longhorn"], ["The calm one", "armadillo"], ["The kind one", "bluebonnet"], ["The funny one", "mockingbird"], ["The fun one", "crawfish"]] },
+      { q: "Your rain mood?", a: [["Bring it on", "longhorn"], ["Hide until it passes", "armadillo"], ["It makes things bloom", "bluebonnet"], ["Good background music", "mockingbird"], ["Time to splash", "crawfish"]] }
+    ];
+    var NOTE = {
+      longhorn: "Bold, steady and impossible to miss. You lead the group and you stay cool when the weather turns.",
+      armadillo: "Prepared and calm. You are the friend with the thing everyone needs, right when they need it.",
+      bluebonnet: "Warm, kind and a little dreamy. You make gray days look better.",
+      mockingbird: "Lively and quick. You keep every plan fun, rain or shine.",
+      crawfish: "Playful and up for anything. You see a puddle and you see a plan."
+    };
+    var i = 0, score = {};
+    function start() { i = 0; score = {}; PALS.forEach(function (p) { score[p.id] = 0; }); ask(); }
+    function ask() {
+      var q = Q[i];
+      host.innerHTML = '<div class="qz"><span class="label">Question ' + (i + 1) + ' of ' + Q.length + '</span><div class="qbar"><i style="width:' + (i / Q.length * 100) + '%"></i></div><h3>' + q.q + '</h3><div class="qa"></div></div>';
+      var box = host.querySelector(".qa");
+      q.a.forEach(function (a) {
+        var b = el("button", "qopt", a[0]); b.type = "button";
+        b.addEventListener("click", function () { score[a[1]]++; i++; if (i < Q.length) ask(); else done(); });
+        box.appendChild(b);
+      });
+    }
+    function done() {
+      var best = PALS[0];
+      PALS.forEach(function (p) { if (score[p.id] > score[best.id]) best = p; });
+      host.innerHTML = '<div class="qz res"><div class="qimg missing"></div><div class="qtxt"><span class="label">Your result</span><h3>You are the ' + best.name + '</h3><p>' + NOTE[best.id] + '</p><div class="qcta"></div></div></div>';
+      loadPhoto(host.querySelector(".qimg"), "assets/products/" + best.id + ".jpg", "The " + best.name + " puddle pal");
+      var cta = host.querySelector(".qcta");
+      var b = el("button", "btn orange", "Add to cart " + money(PRICE)); b.type = "button";
+      b.addEventListener("click", function () { add(best.id); clipped(b); });
+      var again = el("button", "btn ghost", "Take it again"); again.type = "button"; again.addEventListener("click", start);
+      cta.appendChild(b); cta.appendChild(again);
+    }
+    var intro = el("div", "qz intro", '<span class="label">Quick quiz</span><h3>which Texas pal are you?</h3><p>Five questions. One pal for your bag.</p>');
+    var go = el("button", "btn", "Start the quiz"); go.type = "button"; go.addEventListener("click", start);
+    intro.appendChild(go); host.appendChild(intro);
+  })();
+
+  // ---------- Unzip animation: tap the pouch and it unfolds into the poncho
+  (function () {
+    var host = $("unzip");
+    if (!host) return;
+    host.innerHTML =
+      '<div class="uz" id="uzBox"><div class="uz-stage">' +
+        '<div class="uz-poncho" aria-hidden="true"><svg viewBox="0 0 240 220" width="100%" height="100%"><path d="M120 14C90 14 74 36 74 60C50 74 28 140 20 200Q120 218 220 200C212 140 190 74 166 60C166 36 150 14 120 14Z" fill="#2B3FCF"/><path d="M120 14C90 14 74 36 74 60C80 84 100 92 120 92C140 92 160 84 166 60C166 36 150 14 120 14Z" fill="#1A1F4D" opacity=".3"/><ellipse cx="120" cy="58" rx="24" ry="28" fill="#F4EEE3"/><g fill="#CFE0F7"><circle cx="60" cy="150" r="5"/><circle cx="90" cy="176" r="5"/><circle cx="150" cy="176" r="5"/><circle cx="180" cy="150" r="5"/><circle cx="120" cy="190" r="5"/><circle cx="48" cy="184" r="4"/><circle cx="192" cy="184" r="4"/></g><g fill="#E0652B"><circle cx="76" cy="126" r="4"/><circle cx="164" cy="126" r="4"/></g></svg></div>' +
+        '<button class="uz-pouch" id="uzPouch" type="button" aria-label="Tap to unzip the pal into a poncho"><span class="uz-photo missing"></span><i class="uz-zip" aria-hidden="true"></i></button>' +
+      '</div><p class="uz-cap" id="uzCap">Tap the pal to unzip it</p></div>';
+    var box = $("uzBox"), pouch = $("uzPouch"), cap2 = $("uzCap");
+    loadPhoto(pouch.querySelector(".uz-photo"), "assets/products/bluebonnet.jpg", "");
+    function flip() {
+      var open = box.classList.toggle("open");
+      pouch.setAttribute("aria-pressed", open ? "true" : "false");
+      cap2.textContent = open ? "Unzipped. A hooded poncho in one second. Tap to fold it back." : "Tap the pal to unzip it";
+    }
+    pouch.addEventListener("click", flip);
+  })();
+
+  // ---------- Pal story cards: tap to flip for a story and a Texas fact
+  (function () {
+    var host = $("palcards");
+    if (!host) return;
+    var FACT = {
+      longhorn: "Texas Longhorn cattle are known for horns that can stretch several feet from tip to tip.",
+      armadillo: "The nine banded armadillo is a Texas state symbol, and it is known for rolling into a ball when startled.",
+      bluebonnet: "The bluebonnet became the official Texas state flower in 1901.",
+      mockingbird: "The mockingbird has been the Texas state bird since 1927 and can copy many different sounds.",
+      crawfish: "Crawfish dig burrows topped with little mud chimneys, and Gulf Coast rain gets them out exploring."
+    };
+    PALS.forEach(function (p) {
+      var c = el("button", "fc"); c.type = "button"; c.setAttribute("aria-pressed", "false"); c.setAttribute("aria-label", "Flip the " + p.name + " card");
+      c.innerHTML = '<span class="fc-in"><span class="fc-f"><span class="fc-img missing"></span><b>' + p.name + '</b><em>Tap to flip</em></span>' +
+        '<span class="fc-b ' + p.color + '"><span class="label">The story</span><span class="fs">' + p.story + '</span><span class="label">Texas fact</span><span class="fs">' + FACT[p.id] + '</span></span></span>';
+      loadPhoto(c.querySelector(".fc-img"), "assets/products/" + p.id + ".jpg", "The " + p.name + " puddle pal");
+      c.addEventListener("click", function () { var f = c.classList.toggle("flipped"); c.setAttribute("aria-pressed", f ? "true" : "false"); });
+      host.appendChild(c);
+    });
+  })();
+
   renderCart();
 
 })();
