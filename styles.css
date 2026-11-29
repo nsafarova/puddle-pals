@@ -248,7 +248,7 @@ footer p { color: var(--muted); font-size: 14px; max-width: 60ch; }
 .rain{position:absolute;inset:-60px -20px 0;pointer-events:none;overflow:hidden;z-index:4}
 .rd{position:absolute;top:0;width:clamp(56px,8vw,78px);aspect-ratio:1;animation:fall linear infinite;opacity:0}
 .rd-in{position:absolute;inset:0;border-radius:50% 0 50% 50%;transform:rotate(-45deg);overflow:hidden;background:var(--raised);border:3px solid var(--raised);box-shadow:0 8px 18px rgba(8,12,60,.4);display:block}
-.rd-in img{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;transform:rotate(45deg) scale(1.35)}
+.rd-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:rotate(45deg) scale(1.22)}
 @keyframes fall{0%{transform:translateY(-10px) rotate(-8deg);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(760px) rotate(8deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rd{animation:none;opacity:1;top:8%}.rd:nth-child(even){top:32%}}
 @media (max-width:900px){.hero{grid-template-columns:1fr;padding:40px 24px;gap:32px}.hv{min-height:440px}.hv-main{width:72%}.hv-card{width:50%}.chip.c1{right:0}}
@@ -380,7 +380,7 @@ html{overflow-x:clip}
 .mini{display:flex;flex-direction:column;align-items:center;gap:22px;text-decoration:none;color:var(--ink);padding:12px 4px}
 .mini b{font:italic 600 22px/1 var(--display);text-transform:lowercase}
 .mini .mi{position:relative;width:78%;aspect-ratio:1;border-radius:50% 0 50% 50%;transform:rotate(-45deg);overflow:hidden;border:3px solid var(--raised);background:var(--sky);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.mini .mi img{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;transform:rotate(45deg) scale(1.35)}
+.mini .mi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:rotate(45deg) scale(1.22)}
 .mini:hover .mi{transform:rotate(-45deg) scale(1.08)}
 @media (max-width:760px){.minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .offer{background:var(--sky);border-radius:var(--r-lg);padding:48px 40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
