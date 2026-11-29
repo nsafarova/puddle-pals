@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>FAQ | puddle pals</title>
+<meta name="description" content="Answers about the pals, packaging, gifts, shipping and the CAMPUS20 code.">
+<link rel="icon" href="assets/logo-icon-round.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announce" id="announce"><p>Campus special: <b>20% off any trio</b> with code <b>CAMPUS20</b></p><a class="btn sm orange" href="shop.html#setsec" data-code="CAMPUS20">Use the code</a><button class="ax" id="announceX" type="button" aria-label="Dismiss">&times;</button></div>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-label="puddle pals home"><img src="assets/logo-lockup.svg" alt="puddle pals" width="190" height="44"></a>
+    <ul>
+      <li><a class="l" href="shop.html">Shop</a></li>
+      <li><a class="l" href="gifts.html">Gifts</a></li>
+      <li><a class="l" href="how-it-works.html">How it works</a></li>
+      <li><a class="l" href="story.html">Our story</a></li>
+      <li><a class="l" href="faq.html" aria-current="page">FAQ</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <button class="btn sm cart-btn" id="openCart" type="button" aria-label="Open cart">Cart <span class="count" id="cartCount">0</span></button>
+  </nav>
+
+  <header class="phead">
+    <span class="label">Questions</span>
+    <h1>good to know</h1>
+    <p class="lead">Everything about the pals, gifts, shipping and the campus code.</p>
+    <div class="cta"><a class="btn orange" href="shop.html">Shop the pals</a></div>
+  </header>
+
+  <section id="faq" style="padding-top:24px">
+    <div class="faq">
+      <details><summary>What is inside each pal?</summary><p>Each pal is a soft plush zip pouch with a metal clip. Inside is a lightweight, waterproof hooded poncho folded small. Unzip, unfold, and fold it back into your pal when the rain stops.</p></details>
+      <details><summary>How are pals packaged, and can I give one as a gift?</summary><p>Every pal comes in its own individual package, so each one is ready to give or keep. The trio and the full set arrive together in one gift box. To send a gift, mark your order as a gift at checkout, add a note, and choose gift packaging for a small extra fee.</p></details>
+      <details><summary>How much does it cost?</summary><p>A single pal is $16. The trio, any three pals in one box, is $42. The full set of all five pals is $64. Gift packaging is $3 per order. Prices are early launch pricing.</p></details>
+      <details><summary>How does the CAMPUS20 code work?</summary><p>CAMPUS20 takes 20% off any trio set. Tap Use the code anywhere on the site, or type it in the Discount code box at checkout. Shipping and sales tax are added after the discount.</p></details>
+      <details><summary>How long does shipping take?</summary><p>Orders ship from Houston, Texas within 3 to 5 business days. Standard delivery in the continental United States then takes about 3 to 5 days, and you get tracking by email. Shipping is a flat $4.99 per order.</p></details>
+      <details><summary>Are other states coming?</summary><p>Texas first. We plan to add pals for more states, each with its own local characters.</p></details>
+      <details><summary>Is this a real store?</summary><p>Puddle Pals is a University of Houston class project. The cart is a working preview that shows what a customer would buy, and nothing is charged or shipped.</p></details>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="closer">
+      <div>
+        <span class="label">Still deciding?</span>
+        <h2>find your pal</h2>
+      </div>
+      <div class="cta"><a class="btn orange" href="shop.html">Shop the pals</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fcol">
+      <img src="assets/logo-lockup.svg" alt="puddle pals" width="160" height="37">
+      <p>Rain protection that clips on. Houston, Texas. A University of Houston student project.</p>
+    </div>
+    <div class="fcol">
+      <span class="label">Explore</span>
+      <p class="flinks"><a href="shop.html">Shop</a> <a href="gifts.html">Gifts</a> <a href="how-it-works.html">How it works</a> <a href="story.html">Our story</a> <a href="faq.html">FAQ</a></p>
+    </div>
+    <div class="fcol">
+      <span class="label">Spread the word</span>
+      <div class="cta"><a class="btn sm orange" href="shop.html">Shop the pals</a><button class="btn sm ghost" type="button" id="shareBtn">Share puddle pals</button></div>
+      <p class="small" id="shareMsg" aria-live="polite"></p>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Cart" hidden>
+  <header><h3>your cart</h3><button class="x" id="closeCart" type="button" aria-label="Close cart">&times;</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="foot" id="cartFoot"></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>

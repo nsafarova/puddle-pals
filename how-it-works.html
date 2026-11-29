@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>How it works | puddle pals</title>
+<meta name="description" content="Clip it on, unfold it when it rains, and stay dry.">
+<link rel="icon" href="assets/logo-icon-round.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announce" id="announce"><p>Campus special: <b>20% off any trio</b> with code <b>CAMPUS20</b></p><a class="btn sm orange" href="shop.html#setsec" data-code="CAMPUS20">Use the code</a><button class="ax" id="announceX" type="button" aria-label="Dismiss">&times;</button></div>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-label="puddle pals home"><img src="assets/logo-lockup.svg" alt="puddle pals" width="190" height="44"></a>
+    <ul>
+      <li><a class="l" href="shop.html">Shop</a></li>
+      <li><a class="l" href="gifts.html">Gifts</a></li>
+      <li><a class="l" href="how-it-works.html" aria-current="page">How it works</a></li>
+      <li><a class="l" href="story.html">Our story</a></li>
+      <li><a class="l" href="faq.html">FAQ</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <button class="btn sm cart-btn" id="openCart" type="button" aria-label="Open cart">Cart <span class="count" id="cartCount">0</span></button>
+  </nav>
+
+  <header class="phead">
+    <span class="label">How it works</span>
+    <h1>clip it, unfold it, stay dry</h1>
+    <p class="lead">A plush pal for your bag with a lightweight hooded poncho folded inside.</p>
+    <div class="cta"><a class="btn orange" href="shop.html">Shop the pals</a></div>
+  </header>
+
+  <section id="how" style="padding-top:24px">
+    <div class="how">
+      <figure class="how-video">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/video/clip-it-on-poster.jpg" aria-label="A plush longhorn charm is clipped onto a tote, unzips into a bluebonnet print poncho, and a student sits on rainy steps wearing it">
+          <source src="assets/video/clip-it-on.mp4" type="video/mp4">
+        </video>
+        <figcaption>Clip it on. Unzip it. Stay dry.</figcaption>
+      </figure>
+      <div class="steps">
+        <div class="step"><div class="ic">1</div><h3>clip it on</h3><p>Hang your pal from a bag zipper, tote strap or your keys. It is small and light, so it goes everywhere you do.</p></div>
+        <div class="step"><div class="ic">2</div><h3>unfold when it rains</h3><p>When sudden rain hits, unfold the charm into a lightweight poncho with a hood.</p></div>
+        <div class="step"><div class="ic">3</div><h3>keep your style dry</h3><p>The hood keeps your hair dry and the poncho covers your clothes. Fold it back into your pal when the rain stops.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" style="padding-top:0">
+    <div class="sec-head">
+      <span class="label">Why puddle pals</span>
+      <h2>a charm with a rain plan</h2>
+      <p>Sudden rain does not wait for you to plan. A pal is already clipped on, so an extra poncho is there when the sky opens.</p>
+    </div>
+    <div class="cmp">
+      <div class="box"><span class="label">Umbrella</span><h3>one more thing</h3><p>Needs a free hand and takes up room in a heavy bag.</p></div>
+      <div class="box"><span class="label">Disposable poncho</span><h3>plain and thin</h3><p>Single use, with no personality and nothing you would clip to your bag.</p></div>
+      <div class="box us"><span class="label">Puddle pals</span><h3>already on your bag</h3><p>A collectible charm you chose, with an extra poncho folded inside.</p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="closer">
+      <div>
+        <span class="label">Ready to try one?</span>
+        <h2>pick your pal</h2>
+      </div>
+      <div class="cta"><a class="btn orange" href="shop.html">Shop the pals</a><a class="btn ghost" href="gifts.html">Give a pal</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fcol">
+      <img src="assets/logo-lockup.svg" alt="puddle pals" width="160" height="37">
+      <p>Rain protection that clips on. Houston, Texas. A University of Houston student project.</p>
+    </div>
+    <div class="fcol">
+      <span class="label">Explore</span>
+      <p class="flinks"><a href="shop.html">Shop</a> <a href="gifts.html">Gifts</a> <a href="how-it-works.html">How it works</a> <a href="story.html">Our story</a> <a href="faq.html">FAQ</a></p>
+    </div>
+    <div class="fcol">
+      <span class="label">Spread the word</span>
+      <div class="cta"><a class="btn sm orange" href="shop.html">Shop the pals</a><button class="btn sm ghost" type="button" id="shareBtn">Share puddle pals</button></div>
+      <p class="small" id="shareMsg" aria-live="polite"></p>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Cart" hidden>
+  <header><h3>your cart</h3><button class="x" id="closeCart" type="button" aria-label="Close cart">&times;</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="foot" id="cartFoot"></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>

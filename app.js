@@ -86,6 +86,7 @@
   // hero rain: the five pals fall as raindrop shaped photos
   (function () {
     var host = $("rain");
+    if (!host) return;
     var spots = [[4, 9, -2], [24, 11, -7], [48, 8, -4], [68, 10, -9], [86, 9.5, -5]];
     PALS.forEach(function (p, i) {
       var d = el("div", "rd c-" + p.id);
@@ -98,7 +99,7 @@
 
   // products
   var grid = $("products");
-  PALS.forEach(function (p) {
+  if (grid) PALS.forEach(function (p) {
     var card = el("article", "card");
     var shot = mediaSlider([
       { src: "assets/products/" + p.id + ".jpg", alt: "The " + p.name + " puddle pal plush charm", fallback: drop(p) },
@@ -165,7 +166,7 @@
   // sets
   var picked = [];
   var setsHost = $("sets");
-  (function () {
+  if (setsHost) (function () {
     var trio = el("article", "card setcard");
     trio.innerHTML =
       '<div class="body"><span class="label tag">Mix and match</span><h3>the trio</h3>' +
@@ -371,7 +372,7 @@
       es.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add("in"); io.unobserve(t); setTimeout(function () { t.classList.remove("rv", "in"); t.style.removeProperty("--d"); }, 1300); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     function watch() {
-      var sel = ".sec-head, .card, .gift, .gal2 .shot, .how, .step, .cmp .box, .mission, .faq details, .closer";
+      var sel = ".sec-head, .card, .gift, .gal2 .shot, .how, .step, .cmp .box, .mission, .faq details, .closer, .mini, .offer, .tile, .phead";
       Array.prototype.forEach.call(document.querySelectorAll(sel), function (n, i) {
         if (n.getAttribute("data-rv")) return;
         n.setAttribute("data-rv", "1"); n.classList.add("rv");
@@ -393,6 +394,41 @@
     });
     Array.prototype.forEach.call(nav.querySelectorAll("ul a"), function (a) {
       a.addEventListener("click", function () { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+    });
+  })();
+
+  // CTAs: discount code buttons, copy code, share, and the dismissible announcement bar.
+  var toastT = null;
+  function toast(msg) {
+    var t = $("toast"); if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2800);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-code]"), function (a) {
+    a.addEventListener("click", function () {
+      promo = a.getAttribute("data-code");
+      try { localStorage.setItem("pp-code", promo); } catch (e) {}
+      toast(promo + " saved. It takes 20% off a trio at checkout.");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", function () {
+      var code = b.getAttribute("data-copy");
+      promo = code; try { localStorage.setItem("pp-code", code); } catch (e) {}
+      var done = function () { toast(code + " copied and saved for checkout."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done); else done();
+    });
+  });
+  (function () {
+    var bar = $("announce"), x = $("announceX");
+    try { if (sessionStorage.getItem("pp-announce") === "x") bar.hidden = true; } catch (e) {}
+    if (x) x.addEventListener("click", function () { bar.hidden = true; try { sessionStorage.setItem("pp-announce", "x"); } catch (e) {} });
+    var sh = $("shareBtn");
+    if (sh) sh.addEventListener("click", function () {
+      var data = { title: "puddle pals", text: "Collectible Texas bag charms that unfold into a rain poncho.", url: location.origin + "/" };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      var msg = $("shareMsg"), ok = function () { if (msg) msg.textContent = "Link copied. Send it to a friend."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(data.url).then(ok, ok); else ok();
     });
   })();
 

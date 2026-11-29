@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Shop | puddle pals</title>
+<meta name="description" content="Five collectible Texas pals, plus trio and full set boxes.">
+<link rel="icon" href="assets/logo-icon-round.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announce" id="announce"><p>Campus special: <b>20% off any trio</b> with code <b>CAMPUS20</b></p><a class="btn sm orange" href="shop.html#setsec" data-code="CAMPUS20">Use the code</a><button class="ax" id="announceX" type="button" aria-label="Dismiss">&times;</button></div>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-label="puddle pals home"><img src="assets/logo-lockup.svg" alt="puddle pals" width="190" height="44"></a>
+    <ul>
+      <li><a class="l" href="shop.html" aria-current="page">Shop</a></li>
+      <li><a class="l" href="gifts.html">Gifts</a></li>
+      <li><a class="l" href="how-it-works.html">How it works</a></li>
+      <li><a class="l" href="story.html">Our story</a></li>
+      <li><a class="l" href="faq.html">FAQ</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <button class="btn sm cart-btn" id="openCart" type="button" aria-label="Open cart">Cart <span class="count" id="cartCount">0</span></button>
+  </nav>
+
+  <header class="phead">
+    <span class="label">Shop</span>
+    <h1>meet the five pals</h1>
+    <p class="lead">Every pal is a collectible Texas charm with an extra poncho folded inside. Pick one, build a trio, or take the full set.</p>
+    <div class="cta"><a class="btn orange" href="#setsec">Jump to the sets</a><a class="btn ghost" href="gifts.html">Shopping for a gift?</a></div>
+  </header>
+
+  <section id="shop" style="padding-top:24px">
+    <div class="grid" id="products"></div>
+  </section>
+
+  <section id="setsec" style="padding-top:0">
+    <div class="sec-head">
+      <span class="label">Sets</span>
+      <h2>more pals, one box</h2>
+      <p>Every pal is packaged individually. Sets come together in one box, and the more you take, the less each pal costs.</p>
+    </div>
+    <div class="grid" id="sets"></div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="offer">
+      <div>
+        <span class="label">Campus special</span>
+        <h2>20% off any trio</h2>
+        <p>Pick any three pals in one box and use code <b>CAMPUS20</b> at checkout. Hand them out, keep them all, or split the box with friends.</p>
+      </div>
+      <div class="cta">
+        <a class="btn orange" href="shop.html#setsec" data-code="CAMPUS20">Shop the trio</a>
+        <button class="btn ghost" type="button" data-copy="CAMPUS20">Copy code CAMPUS20</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="closer">
+      <div>
+        <span class="label">Not sure which pal?</span>
+        <h2>send one as a gift</h2>
+      </div>
+      <div class="cta"><a class="btn orange" href="gifts.html">See gift ideas</a><a class="btn ghost" href="how-it-works.html">How it works</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fcol">
+      <img src="assets/logo-lockup.svg" alt="puddle pals" width="160" height="37">
+      <p>Rain protection that clips on. Houston, Texas. A University of Houston student project.</p>
+    </div>
+    <div class="fcol">
+      <span class="label">Explore</span>
+      <p class="flinks"><a href="shop.html">Shop</a> <a href="gifts.html">Gifts</a> <a href="how-it-works.html">How it works</a> <a href="story.html">Our story</a> <a href="faq.html">FAQ</a></p>
+    </div>
+    <div class="fcol">
+      <span class="label">Spread the word</span>
+      <div class="cta"><a class="btn sm orange" href="shop.html">Shop the pals</a><button class="btn sm ghost" type="button" id="shareBtn">Share puddle pals</button></div>
+      <p class="small" id="shareMsg" aria-live="polite"></p>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Cart" hidden>
+  <header><h3>your cart</h3><button class="x" id="closeCart" type="button" aria-label="Close cart">&times;</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="foot" id="cartFoot"></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
