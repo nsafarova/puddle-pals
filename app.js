@@ -528,25 +528,6 @@
     intro.appendChild(go); host.appendChild(intro);
   })();
 
-  // ---------- Unzip animation: tap the pouch and it unfolds into the poncho
-  (function () {
-    var host = $("unzip");
-    if (!host) return;
-    host.innerHTML =
-      '<div class="uz" id="uzBox"><div class="uz-stage">' +
-        '<div class="uz-poncho" aria-hidden="true"><svg viewBox="0 0 240 220" width="100%" height="100%"><path d="M120 14C90 14 74 36 74 60C50 74 28 140 20 200Q120 218 220 200C212 140 190 74 166 60C166 36 150 14 120 14Z" fill="#2B3FCF"/><path d="M120 14C90 14 74 36 74 60C80 84 100 92 120 92C140 92 160 84 166 60C166 36 150 14 120 14Z" fill="#1A1F4D" opacity=".3"/><ellipse cx="120" cy="58" rx="24" ry="28" fill="#F4EEE3"/><g fill="#CFE0F7"><circle cx="60" cy="150" r="5"/><circle cx="90" cy="176" r="5"/><circle cx="150" cy="176" r="5"/><circle cx="180" cy="150" r="5"/><circle cx="120" cy="190" r="5"/><circle cx="48" cy="184" r="4"/><circle cx="192" cy="184" r="4"/></g><g fill="#E0652B"><circle cx="76" cy="126" r="4"/><circle cx="164" cy="126" r="4"/></g></svg></div>' +
-        '<button class="uz-pouch" id="uzPouch" type="button" aria-label="Tap to unzip the pal into a poncho"><span class="uz-photo missing"></span><i class="uz-zip" aria-hidden="true"></i></button>' +
-      '</div><p class="uz-cap" id="uzCap">Tap the pal to unzip it</p></div>';
-    var box = $("uzBox"), pouch = $("uzPouch"), cap2 = $("uzCap");
-    loadPhoto(pouch.querySelector(".uz-photo"), "assets/products/bluebonnet.jpg", "");
-    function flip() {
-      var open = box.classList.toggle("open");
-      pouch.setAttribute("aria-pressed", open ? "true" : "false");
-      cap2.textContent = open ? "Unzipped. A hooded poncho in one second. Tap to fold it back." : "Tap the pal to unzip it";
-    }
-    pouch.addEventListener("click", flip);
-  })();
-
   // ---------- Pal story cards: tap to flip for a story and a Texas fact
   (function () {
     var host = $("palcards");
