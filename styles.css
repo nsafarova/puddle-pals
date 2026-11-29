@@ -401,3 +401,9 @@ footer{align-items:flex-start}
 .fcol:first-child{max-width:34ch}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--on-cobalt);padding:12px 20px;border-radius:999px;font-size:14px;z-index:70;max-width:calc(100vw - 32px);text-align:center}
 .js .phead.rv{transform:none}
+
+.shipbar{background:var(--sky);border-radius:14px;padding:10px 14px;margin:0 0 10px}
+.shipbar .sbt{font-weight:700;font-size:14px;color:var(--cobalt);margin-bottom:6px}
+.shipbar .sbk{height:8px;border-radius:99px;background:var(--raised);overflow:hidden}
+.shipbar .sbk i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .35s ease}
+.shipbar.ok .sbk i{background:var(--cobalt)}

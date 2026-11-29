@@ -10,6 +10,8 @@
   var GIFT_FEE = 3;
   // Flat shipping fee per order and sales tax rate (Houston, TX: 6.25% state plus 2% local). Change them here.
   var SHIP_FEE = 4.99;
+  // Orders at or above this merchandise amount (after any discount code, before tax) ship free.
+  var FREE_SHIP = 50;
   var TAX_RATE = 0.0825;
 
   var PALS = [
@@ -235,6 +237,8 @@
   var promo = "";
   try { var qp = new URLSearchParams(location.search).get("code"); if (qp) localStorage.setItem("pp-code", qp.toUpperCase()); promo = localStorage.getItem("pp-code") || ""; } catch (e) {}
   function trioTotal() { return Object.keys(cart).reduce(function (n, k) { return n + (k.indexOf("trio:") === 0 ? cart[k] * TRIO_PRICE : 0); }, 0); }
+  function promoDisc() { return promo === PROMO.code ? Math.round(trioTotal() * PROMO.pct * 100) / 100 : 0; }
+  function shipFor(merch) { return merch >= FREE_SHIP ? 0 : SHIP_FEE; }
   var step = "cart"; // cart | checkout | done
   var lastFocus = null;
 
@@ -276,13 +280,14 @@
         var disc = ok ? Math.round(tt * PROMO.pct * 100) / 100 : 0;
         var msg = f.querySelector("#codeMsg");
         msg.textContent = !promo ? "" : ok ? (tt ? PROMO.code + " applied: 20% off your trio." : PROMO.code + " is saved. It takes 20% off a trio set.") : "That code is not valid.";
-        var tax = Math.round((total - disc + fee + SHIP_FEE) * TAX_RATE * 100) / 100;
-        var t = total - disc + fee + SHIP_FEE + tax;
+        var ship = shipFor(total - disc);
+        var tax = Math.round((total - disc + fee + ship) * TAX_RATE * 100) / 100;
+        var t = total - disc + fee + ship + tax;
         tot.innerHTML =
           '<div class="r"><span>Subtotal</span><span>' + money(total) + '</span></div>' +
           (disc ? '<div class="r"><span>Discount ' + PROMO.code + '</span><span>&minus;' + money(disc) + '</span></div>' : '') +
           (pack ? '<div class="r"><span>Gift packaging</span><span>' + money(fee) + '</span></div>' : '') +
-          '<div class="r"><span>Shipping (flat rate)</span><span>' + money(SHIP_FEE) + '</span></div>' +
+          '<div class="r"><span>Shipping' + (ship ? ' (flat rate)' : '') + '</span><span>' + (ship ? money(ship) : 'Free') + '</span></div>' +
           '<div class="r"><span>Sales tax (' + (TAX_RATE * 100).toFixed(2).replace(/0+$/, "") + '%)</span><span>' + money(tax) + '</span></div>' +
           '<div class="r tt"><span>Total</span><span>' + money(t) + '</span></div>';
         go.textContent = "Place preorder for " + money(t);
@@ -335,7 +340,12 @@
       lines.appendChild(li);
     });
     foot.appendChild(el("div", "sub", "<span>Subtotal</span><span>" + money(total) + "</span>"));
-    foot.appendChild(el("p", "small", "Shipping and sales tax are added at checkout."));
+    var merch = total - promoDisc(), need = Math.round((FREE_SHIP - merch) * 100) / 100;
+    var bar = el("div", "shipbar" + (need <= 0 ? " ok" : ""),
+      '<div class="sbt">' + (need <= 0 ? "You unlocked free shipping" : "Add " + money(need) + " for free shipping") + '</div>' +
+      '<div class="sbk"><i style="width:' + Math.min(100, Math.max(0, merch / FREE_SHIP * 100)) + '%"></i></div>');
+    foot.appendChild(bar);
+    foot.appendChild(el("p", "small", "Free shipping on orders of " + money(FREE_SHIP) + " or more. Otherwise a flat " + money(SHIP_FEE) + ". Sales tax is added at checkout."));
     var co = el("button", "btn orange", "Checkout"); co.type = "button";
     co.addEventListener("click", function () { step = "checkout"; renderCart(); });
     foot.appendChild(co);
