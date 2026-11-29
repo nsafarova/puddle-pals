@@ -64,6 +64,21 @@ td.w{font-size:14px;opacity:.85;min-width:200px}
 .btn.g{background:transparent;color:var(--cobalt);border:2px solid var(--cobalt);padding:10px 20px}
 .embed{margin:16px 0;border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:var(--raised)}
 .embed iframe{width:100%;height:520px;border:0;display:block}
+.outline{display:none}
+.outline .otitle{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
+.outline ul{list-style:none;margin:0;padding:0}
+.outline li{margin:0}
+.outline a{display:block;text-decoration:none;color:var(--ink);opacity:.75;font-size:15px;line-height:1.35;padding:6px 10px;border-left:3px solid transparent;border-radius:0 8px 8px 0}
+.outline a.part{font-weight:700;opacity:1;margin-top:8px}
+.outline ul ul a{font-size:14px;padding-left:22px}
+.outline a:hover{background:var(--sky);opacity:1}
+.outline a.on{border-left-color:var(--orange);background:var(--raised);color:var(--cobalt);opacity:1;font-weight:700}
+h2,h3,section,.hero{scroll-margin-top:76px}
+@media (min-width:1000px){
+  .wrap{max-width:1100px;display:grid;grid-template-columns:230px minmax(0,760px);column-gap:56px}
+  .outline{display:block;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-top:56px}
+  .top div{max-width:1100px}.top nav{display:none}
+}
 footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(--hair)}
 @media (max-width:560px){body{font-size:17px}.hero{padding-top:36px}.embed iframe{height:440px}}
 </style>
@@ -77,7 +92,21 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
 </div></div>
 
 <main class="wrap">
-  <header class="hero">
+  <aside class="outline" aria-label="Plan outline">
+    <p class="otitle">Tabs</p>
+    <ul>
+      <li><a href="#top">Overview</a></li>
+      <li><a class="part" href="#customer">1. Customer and product</a>
+        <ul><li><a href="#c-who">Who is your customer</a></li><li><a href="#c-told">What customers told us</a></li><li><a href="#c-design">What we designed</a></li><li><a href="#c-value">Value proposition</a></li></ul></li>
+      <li><a class="part" href="#traction">2. Traction and branding</a>
+        <ul><li><a href="#t-strat">Marketing strategies</a></li><li><a href="#t-coll">Marketing collateral</a></li><li><a href="#t-brand">Branding</a></li></ul></li>
+      <li><a class="part" href="#financials">3. Financials</a>
+        <ul><li><a href="#f-is">Income statement</a></li><li><a href="#f-cm">Break even</a></li></ul></li>
+      <li><a class="part" href="#website">4. Website</a></li>
+    </ul>
+  </aside>
+  <div class="content">
+  <header class="hero" id="top">
     <span class="label">Women in Entrepreneurship final project</span>
     <h1>puddle <b>pals</b></h1>
     <p class="lead">A collectible Texas bag charm that unfolds into a rain poncho. Made for students in rainy cities like Houston, and a gift too.</p>
@@ -90,7 +119,7 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
     <span class="label">Part 1</span>
     <h2>customer, customer interviews and product</h2>
 
-    <h3>who is your customer?</h3>
+    <h3 id="c-who">who is your customer?</h3>
     <p>A UH student in Houston who walks between buildings, garages and bus stops, and gets caught in sudden rain several times a semester.</p>
     <ul>
       <li><b>Age:</b> 18 to 28</li>
@@ -103,14 +132,14 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
     </ul>
     <p>We call our example customer <b>Jasmine</b>: a 21 year old UH junior who lives off campus and takes the bus. She is a composite, not a real person.</p>
 
-    <h3>what customers told us</h3>
+    <h3 id="c-told">what customers told us</h3>
     <p>Five people answered our blind survey "Rainy Day Habits in Houston" on October 28. Five answers show patterns to test, not proof.</p>
     <div class="q"><small>Q: When did you last get caught in the rain?</small><p>"It was last week and it ruined my hair!"</p><span>Respondent A, student</span></div>
     <div class="q"><small>Q: What frustrates you most about rain?</small><p>"My shoes and socks will be wet. I hate it."</p><span>Respondent B, student</span></div>
     <div class="q"><small>Q: What was the last accessory you bought for your bag or keys?</small><p>"I bought a Capybara keychain. I bought it because he wears a totebag, which is really cute"</p><span>Respondent C, student</span></div>
     <div class="q"><small>Q: How do you feel about items that show your personality?</small><p>"If it's a thing I carry on my bag, I prefer not too heavy or big because usually my bag it's already heavy."</p><span>Respondent B, student</span></div>
 
-    <h3>what we designed for the customer</h3>
+    <h3 id="c-design">what we designed for the customer</h3>
     <ul>
       <li>Four of five already use an umbrella, and three own keychains. So Puddle Pals is sold as a <b>bag charm and keychain</b> first.</li>
       <li>People want things "not too heavy or big". So each charm is <b>small and light</b>.</li>
@@ -119,7 +148,7 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
       <li>Every pal is also a <b>gift</b>, with optional gift packaging. Singles, a trio and a full set are sold.</li>
     </ul>
 
-    <h3>value proposition</h3>
+    <h3 id="c-value">value proposition</h3>
     <p><b>Puddle Pals is a collectible bag charm that doubles as an extra poncho, so protection is already clipped on when the sky opens.</b> You stay dry on the walk between class, the garage and the bus stop, and your bag shows off your Texas pride.</p>
     <p>How it is different: umbrellas and ponchos are tools you plan to carry. Puddle Pals is an accessory you already wear.</p>
     <div class="tablewrap"><table>
@@ -136,7 +165,7 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
     <span class="label">Part 2</span>
     <h2>traction and branding</h2>
 
-    <h3>three marketing strategies</h3>
+    <h3 id="t-strat">three marketing strategies</h3>
     <p>All three start in Houston and are aimed at Jasmine. Together they are worth the 150 orders a month in our income statement.</p>
     <div class="step"><h4>1. Rain reveal videos on TikTok and Instagram Reels</h4>
       <p><b>Why it reaches her:</b> she finds new brands on Instagram and TikTok, and a pal unzipping into a poncho shows the product working in seconds.</p>
@@ -151,7 +180,7 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
       <p><b>Steps:</b> pitch 5 Houston gift boutiques on consignment. Send a free pal and a personal discount code to 10 Houston creators with 5k to 20k followers.</p>
       <b class="g">Goal: 40 orders a month</b></div>
 
-    <h3>marketing collateral</h3>
+    <h3 id="t-coll">marketing collateral</h3>
     <p>The actual Instagram ad and the flyer for strategy 2:</p>
     <div class="pair">
       <figure style="margin:0"><img src="assets/marketing/puddle-pals-instagram-ad.jpg" alt="Puddle Pals Instagram feed ad"><p>Instagram feed ad. The button points to the shop through the link in bio.</p></figure>
@@ -159,7 +188,7 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
     </div>
     <p><a href="assets/marketing/puddle-pals-reel.mp4">Watch the 7 second reel</a>: meet your pal, clip it on, unzip it, stay dry.</p>
 
-    <h3>branding</h3>
+    <h3 id="t-brand">branding</h3>
     <p><b>3 brand colors</b></p>
     <div class="sw">
       <div><i style="background:#2B3FCF"></i><span><b>Cobalt</b><br>#2B3FCF</span></div>
@@ -179,7 +208,7 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
     <span class="label">Part 3</span>
     <h2>financials</h2>
 
-    <h3>income statement, one month</h3>
+    <h3 id="f-is">income statement, one month</h3>
     <p>This is one typical month of 150 orders: 50% singles, 35% trios and 15% full sets. Prices come from supplier and shipping sites we checked in November 2026. They are planning estimates until suppliers quote.</p>
     <div class="tablewrap"><table>
       <tr><th>Revenue</th><th style="text-align:right">Monthly</th><th>How we got the number</th></tr>
@@ -200,7 +229,7 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
     <a class="btn" href="https://docs.google.com/spreadsheets/d/1y1_9DfZ1q4QAKzNhye61Y46zU8vlk8kXQBiOrmidq_U/edit?gid=77">Open the Google Sheet</a>
     <div class="embed"><iframe src="https://docs.google.com/spreadsheets/d/1y1_9DfZ1q4QAKzNhye61Y46zU8vlk8kXQBiOrmidq_U/htmlview?gid=77&amp;single=true&amp;widget=false&amp;headers=false" title="Puddle Pals income statement" loading="lazy"></iframe></div>
 
-    <h3>contribution margin and break even</h3>
+    <h3 id="f-cm">contribution margin and break even</h3>
     <div class="nums">
       <div><b>$13.33</b>contribution per order</div>
       <div><b>34.7%</b>contribution margin</div>
@@ -228,6 +257,19 @@ footer{padding:36px 0 60px;font-size:15px;opacity:.75;border-top:1px solid var(-
   </section>
 
   <footer>Puddle Pals is a class project for Women in Entrepreneurship, Fall 2026.</footer>
+</div>
 </main>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.outline a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var cur=0;
+    targets.forEach(function(t,i){ if(t && t.getBoundingClientRect().top<=140) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on',i===cur); });
+  }
+  window.addEventListener('scroll',update,{passive:true}); update();
+})();
+</script>
 </body>
 </html>
